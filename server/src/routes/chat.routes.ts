@@ -1,6 +1,6 @@
 import { RequestHandler, Router } from 'express';
-import { validateBody } from '../middleware/validateRequest';
-import { chatRequestSchema } from '../schemas/chat.schema';
+import { validateBody } from '../middleware/validateRequest.js';
+import { chatRequestSchema } from '../schemas/chat.schema.js';
 
 export function chatRoutes(h: { chat: RequestHandler; stream: RequestHandler }, chatLimiter: RequestHandler) {
   const r = Router();
