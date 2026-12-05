@@ -1,5 +1,5 @@
 import { RequestHandler } from 'express';
-import { MoodService } from '../services/mood/mood.service';
+import { MoodService } from '../services/mood/mood.service.js';
 
 export const moodController =
   (mood: MoodService): RequestHandler =>
