@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
-import { ChatTurn } from '../../types';
-import { AppError } from '../../utils/errors';
+import { ChatTurn } from '../../types/index.js';
+import { AppError } from '../../utils/errors.js';
 
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 // eslint-disable-next-line no-control-regex
