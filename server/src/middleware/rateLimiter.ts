@@ -1,5 +1,5 @@
 import rateLimit from 'express-rate-limit';
-import { Env } from '../config/env';
+import { Env } from '../config/env.js';
 
 function make(windowMs: number, max: number) {
   return rateLimit({
