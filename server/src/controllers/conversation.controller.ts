@@ -1,5 +1,5 @@
 import { RequestHandler } from 'express';
-import { ConversationService } from '../services/conversation/conversation.service';
+import { ConversationService } from '../services/conversation/conversation.service.js';
 
 export const listConversations =
   (c: ConversationService): RequestHandler =>
