@@ -1,4 +1,4 @@
-import { ChatTurn, SafetyLevel } from '../../types';
+import { ChatTurn, SafetyLevel } from '../../types/index.js';
 
 const URGENT: RegExp[] = [
   /\b(kill|killing|end|ending|take|taking)\s+(myself|my own life|my life)\b/i,
