@@ -1,4 +1,4 @@
-import { ChatTurn } from '../../types';
+import { ChatTurn } from '../../types/index.js';
 
 export interface GenerateParams {
   systemInstruction: string;
