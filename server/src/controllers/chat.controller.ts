@@ -1,14 +1,14 @@
 import { Request, RequestHandler, Response } from 'express';
-import { Env } from '../config/env';
-import { AIService } from '../services/ai/ai.service';
-import { ConversationService } from '../services/conversation/conversation.service';
-import { EmergencyService } from '../services/emergency/emergency.service';
-import { SafetyService } from '../services/safety/safety.service';
-import { ChatRequest } from '../schemas/chat.schema';
-import { AppError } from '../utils/errors';
-import { Logger } from '../utils/logger';
-import { asyncHandler } from '../utils/asyncHandler';
-import { writeSse } from '../utils/sse';
+import { Env } from '../config/env.js';
+import { AIService } from '../services/ai/ai.service.js';
+import { ConversationService } from '../services/conversation/conversation.service.js';
+import { EmergencyService } from '../services/emergency/emergency.service.js';
+import { SafetyService } from '../services/safety/safety.service.js';
+import { ChatRequest } from '../schemas/chat.schema.js';
+import { AppError } from '../utils/errors.js';
+import { Logger } from '../utils/logger.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { writeSse } from '../utils/sse.js';
 
 export interface ChatDeps {
   env: Env;
