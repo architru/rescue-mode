@@ -1,4 +1,4 @@
-import { Mood } from '../../schemas/mood.schema';
+import { Mood } from '../../schemas/mood.schema.js';
 
 const MESSAGES: Record<Mood, string> = {
   happy: "It's lovely that you're feeling good. Thank you for sharing how you're feeling.",
