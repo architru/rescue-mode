@@ -1,0 +1,125 @@
+import React from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import {
+  HeartHandshake,
+  Home,
+  MessageSquare,
+  Mic,
+  Moon,
+  ShieldAlert,
+  SlidersHorizontal,
+  Smile,
+  Sun,
+  Users,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+
+interface NavItem {
+  to: string;
+  label: string;
+  shortLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { to: '/', label: 'Home', shortLabel: 'Home', icon: Home },
+  { to: '/chat', label: 'AI Chat', shortLabel: 'Chat', icon: MessageSquare },
+  { to: '/voice', label: 'Voice Assistant', shortLabel: 'Voice', icon: Mic },
+  { to: '/mood', label: 'Mood Check-in', shortLabel: 'Mood', icon: Smile },
+  { to: '/calm', label: 'Calm Space', shortLabel: 'Calm', icon: HeartHandshake },
+  { to: '/circle', label: 'Trusted Circle', shortLabel: 'Circle', icon: Users },
+  { to: '/emergency', label: 'Emergency Help', shortLabel: 'SOS', icon: ShieldAlert },
+  { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: SlidersHorizontal },
+];
+
+const MOBILE_BAR_ROUTES = ['/', '/chat', '/voice', '/calm', '/emergency'];
+
+export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isDark, toggleTheme } = useApp();
+  const location = useLocation();
+
+  const mobileItems = NAV_ITEMS.filter((item) => MOBILE_BAR_ROUTES.includes(item.to));
+
+  return (
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#EAF8F7] dark:bg-[#111827] text-[#202832] dark:text-[#F9FAFB] transition-colors duration-200">
+      <aside
+        aria-label="Primary Sidebar Navigation"
+        className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-white/90 dark:bg-[#1F2937]/95 backdrop-blur-md border-r border-[#E5ECEF] dark:border-slate-800 z-30"
+      >
+        <div className="p-5 flex items-center justify-between border-b border-[#E5ECEF] dark:border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#35B7AA] via-[#F9A8D4] to-[#A7F3D0] shadow-sm inline-block" />
+            <div>
+              <span className="font-bold tracking-tight text-base block leading-none">RESCUE MODE</span>
+              <span className="text-[11px] text-[#75818D] dark:text-[#AAB6C5]">AI & Calm Companion</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle color theme"
+            className="p-2 rounded-xl bg-[#EAF8F7] dark:bg-[#273548] hover:opacity-90 transition"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-[#202832]" />}
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = location.pathname === item.to;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-[#35B7AA] dark:bg-[#42C8B7] text-white dark:text-slate-950 shadow-sm'
+                    : 'text-[#75818D] dark:text-[#AAB6C5] hover:bg-[#EAF8F7] dark:hover:bg-[#273548] hover:text-[#202832] dark:hover:text-white'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <div className="flex-1 md:pl-64 flex flex-col min-h-screen pb-20 md:pb-6">
+        <main className="flex-1 flex flex-col">{children}</main>
+      </div>
+
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-[#1F2937]/95 backdrop-blur-md border-t border-[#E5ECEF] dark:border-slate-800 z-30 safe-area-pb"
+      >
+        <div className="flex items-center justify-around px-1 pt-1.5">
+          {mobileItems.map((item) => {
+            const Icon = item.icon;
+            const active = location.pathname === item.to;
+            const isSos = item.to === '/emergency';
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={`flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl text-[11px] font-medium min-w-[54px] transition-colors ${
+                  active
+                    ? isSos
+                      ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                      : 'text-[#35B7AA] dark:text-[#42C8B7] font-semibold'
+                    : isSos
+                    ? 'text-rose-500/85 dark:text-rose-400/85'
+                    : 'text-[#75818D] dark:text-[#AAB6C5]'
+                }`}
+              >
+                <Icon className="w-5 h-5 mb-0.5" />
+                <span>{item.shortLabel}</span>
+              </NavLink>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+};
