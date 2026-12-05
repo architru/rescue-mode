@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { AIProvider, GenerateParams, GenerateResult } from './provider.interface';
+import { AIProvider, GenerateParams, GenerateResult } from './provider.interface.js';
 
 // Minimal surface of the SDK we use; lets tests inject a fake client.
 export interface GeminiClientLike {
