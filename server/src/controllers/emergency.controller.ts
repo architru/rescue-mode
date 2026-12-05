@@ -1,5 +1,5 @@
 import { RequestHandler } from 'express';
-import { EmergencyService } from '../services/emergency/emergency.service';
+import { EmergencyService } from '../services/emergency/emergency.service.js';
 
 export const emergencyController =
   (e: EmergencyService): RequestHandler =>
