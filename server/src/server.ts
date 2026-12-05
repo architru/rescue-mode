@@ -1,8 +1,8 @@
 import 'dotenv/config';
-import { createApp } from './app';
-import { EnvError, loadEnv } from './config/env';
-import { GeminiProvider } from './services/ai/gemini.provider';
-import { createLogger } from './utils/logger';
+import { createApp } from './app.js';
+import { EnvError, loadEnv } from './config/env.js';
+import { GeminiProvider } from './services/ai/gemini.provider.js';
+import { createLogger } from './utils/logger.js';
 
 function main() {
   let env;
