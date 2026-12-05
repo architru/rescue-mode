@@ -1,7 +1,7 @@
 import { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
-import { Logger } from '../utils/logger';
-import { AppError, ErrorCode } from '../utils/errors';
+import { Logger } from '../utils/logger.js';
+import { AppError, ErrorCode } from '../utils/errors.js';
 
 export const notFoundHandler: RequestHandler = (_req, _res, next) => {
   next(new AppError('NOT_FOUND', 'Route not found.', 404));
