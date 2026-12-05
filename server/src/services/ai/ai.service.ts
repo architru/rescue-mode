@@ -1,8 +1,8 @@
-import { buildSystemInstruction } from '../../config/aiConfig';
-import { ChatTurn, SafetyLevel } from '../../types';
-import { AppError, mapProviderError } from '../../utils/errors';
-import { SafetyService } from '../safety/safety.service';
-import { AIProvider, GenerateParams } from './provider.interface';
+import { buildSystemInstruction } from '../../config/aiConfig.js';
+import { ChatTurn, SafetyLevel } from '../../types/index.js';
+import { AppError, mapProviderError } from '../../utils/errors.js';
+import { SafetyService } from '../safety/safety.service.js';
+import { AIProvider, GenerateParams } from './provider.interface.js';
 
 export interface AIServiceConfig {
   timeoutMs: number;
