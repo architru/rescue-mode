@@ -1,5 +1,5 @@
 import { RequestHandler, Router } from 'express';
-import { AppError } from '../utils/errors';
+import { AppError } from '../utils/errors.js';
 
 export function miscRoutes(emergency: RequestHandler) {
   const r = Router();
