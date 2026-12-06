@@ -57,6 +57,8 @@ export function createApp({ env, aiProvider, authPool = null }: AppDeps): Expres
   app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowed.includes(origin)), credentials: true, methods: ['GET', 'POST', 'DELETE', 'OPTIONS'] }));
   app.use(express.json({ limit: '100kb' }));
 
+  app.use(healthRoutes(healthController(ai)));
+
   const api = express.Router();
   api.use(healthRoutes(healthController(ai)));
   api.use(limiters.general);
