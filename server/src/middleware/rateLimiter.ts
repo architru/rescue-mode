@@ -19,5 +19,6 @@ export function createLimiters(env: Env) {
   return {
     general: make(env.RATE_LIMIT_WINDOW_MS, env.RATE_LIMIT_MAX),
     chat: make(env.RATE_LIMIT_WINDOW_MS, env.CHAT_RATE_LIMIT_MAX),
+    auth: make(env.RATE_LIMIT_WINDOW_MS, 8),
   };
 }

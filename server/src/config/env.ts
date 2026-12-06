@@ -4,9 +4,11 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   CLIENT_ORIGIN: z.string().min(1).default('http://localhost:5173'),
+  APP_ORIGIN: z.string().min(1).default('http://localhost:5173'),
+  DATABASE_URL: z.string().optional().default(''),
+  RESEND_API_KEY: z.string().optional().default(''),
+  MAIL_FROM: z.string().optional().default(''),
   AI_PROVIDER: z.enum(['gemini']).default('gemini'),
-  // The server can start without AI credentials so /api/health remains useful.
-  // Chat routes return a clear 503 until both values are configured.
   AI_API_KEY: z.string().optional().default(''),
   AI_MODEL: z.string().optional().default(''),
   AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),

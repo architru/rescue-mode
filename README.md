@@ -1,78 +1,73 @@
-# RESCUE MODE
+# PATHWAY · RESCUE MODE
 
-RESCUE MODE is a React + TypeScript frontend with an Express + TypeScript backend using Google Gemini through a server-side provider.
-
-## Project layout
-
-After extracting `rescue-mode-source.zip`, the project contains:
-
-- `client/` — React, TypeScript and Vite frontend
-- `server/` — Express and TypeScript API
+PATHWAY is the account and entry experience for RESCUE MODE, the existing React + TypeScript support application. The frontend is in `client/`; the Express + TypeScript API is in `server/`.
 
 ## Requirements
 
-- Node.js 20 or newer
-- npm
-- A Gemini API key and a current Gemini model ID for AI chat
+- Node.js 20+
+- PostgreSQL 14+
+- A Gemini API key and model ID for AI chat
+- A Resend account/API key and verified sender domain for password-reset email
 
-## Run locally
+## Local development
 
-### 1. Start the backend
+### Backend
 
 ```bash
 cd server
 npm install
-```
-
-Copy `.env.example` to `.env`, then set `AI_API_KEY` and `AI_MODEL` in `server/.env`. Keep this file private; never commit it or put the key in the frontend.
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-The backend runs at `http://localhost:5000` by default.
+Set `DATABASE_URL`, `CLIENT_ORIGIN=http://localhost:5173`, `APP_ORIGIN=http://localhost:5173`, `AI_API_KEY`, and `AI_MODEL` in `server/.env`. For password reset email, set `RESEND_API_KEY` and `MAIL_FROM`. The server creates the PATHWAY account/session/reset tables on startup.
 
-### 2. Start the frontend
-
-In a second terminal:
+### Frontend
 
 ```bash
 cd client
 npm install
-```
-
-Copy `.env.example` to `.env`. The default API URL is `http://localhost:5000`.
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-Vite prints the local frontend URL (usually `http://localhost:5173`).
+Set `VITE_API_BASE_URL=http://localhost:5000` in `client/.env`.
+
+## Deployment configuration
+
+### Render backend environment
+
+- `NODE_ENV=production`
+- `DATABASE_URL` = the internal connection URL for your Render PostgreSQL database
+- `CLIENT_ORIGIN` = exact deployed Vercel origin (include approved preview origins as comma-separated values if needed)
+- `APP_ORIGIN` = deployed Vercel URL used in password-reset links
+- `AI_API_KEY` and `AI_MODEL` = Gemini credentials (server-side only)
+- `RESEND_API_KEY` and `MAIL_FROM` = Resend API key and verified sender address
+
+Use Render PostgreSQL's internal database URL when the API service and database are in the same region. Keep all secrets in Render environment settings; never commit them.
+
+### Vercel frontend environment
+
+- `VITE_API_BASE_URL` = public Render service URL, for example `https://your-service.onrender.com` (no trailing slash)
+
+Redeploy the frontend after changing environment variables. Because the frontend and API may be on separate domains, production authentication cookies use Secure + HttpOnly + SameSite=None. Keep `CLIENT_ORIGIN` restricted to your exact frontend origin(s).
+
+## Authentication behavior
+
+- Email/password registration and sign-in
+- Passwords are hashed with Node.js scrypt; raw passwords are never stored
+- Random opaque session tokens are stored only as SHA-256 digests in PostgreSQL and sent as HttpOnly cookies
+- Sessions expire after 30 days; sign-out and password reset revoke sessions
+- Password-reset tokens are random, single-use, stored as digests, and expire after 30 minutes
+- Password reset emails are sent through Resend; requests do not reveal whether an email account exists
+- Authentication endpoints have rate limiting and validate browser Origin headers
+- The app's existing support/chat features remain behind the sign-in gate
 
 ## Checks
 
-Backend:
-
 ```bash
-cd server
-npm run typecheck
-npm test
-npm run build
+cd client && npm install && npm run build
+cd ../server && npm install && npm run typecheck && npm test && npm run build
 ```
 
-Frontend:
-
-```bash
-cd client
-npm run build
-```
-
-The source has not yet been verified with a full dependency install and live Gemini integration in this environment. Run the checks above after installing dependencies.
-
-## Important notes
-
-- Do not add `.env`, API keys, tokens, `node_modules/`, or build output to Git.
-- The Gemini key belongs only in `server/.env`.
-- Browser voice support varies; typed chat remains available.
-- Conversation persistence and the real-time voice session endpoint are not implemented in this version.
-- The emergency information feature provides information only; it does not contact emergency services.
+The emergency information feature provides information only; it does not contact emergency services.
