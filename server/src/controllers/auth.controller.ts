@@ -7,7 +7,6 @@ import type { Env } from '../config/env.js';
 const scrypt = promisify(scryptCallback) as (password: string, salt: string, keylen: number) => Promise<Buffer>;
 const SESSION_COOKIE = 'pathway_session';
 const SESSION_DAYS = 30;
-const RESET_MINUTES = 30;
 
 function digest(value: string): string {
   return createHash('sha256').update(value).digest('hex');
@@ -168,7 +167,7 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const me: RequestHandler = asyncRoute(async (req, res) => {
-    if (!ready(res)) return;
+    if (!ready(res) || !pool) return;
     const token = readCookie(req, SESSION_COOKIE);
     if (!token) { res.status(200).json({ user: null }); return; }
     const result = await pool.query(
@@ -184,7 +183,7 @@ export function authController(pool: Pool | null, env: Env) {
   });
 
   const logout: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res)) return;
+    if (!ready(res) || !pool) return;
     const token = readCookie(req, SESSION_COOKIE);
     if (token) await pool.query('DELETE FROM pathway_sessions WHERE token_hash = $1', [digest(token)]);
     res.clearCookie(SESSION_COOKIE, { path: '/', httpOnly: true, secure: env.NODE_ENV === 'production', sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax' });
@@ -192,7 +191,7 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const forgotPassword: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res)) return;
+    if (!ready(res) || !pool) return;
     const email = String(req.body?.email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Enter a valid email address.' } });
@@ -209,7 +208,7 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const resetPassword: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res)) return;
+    if (!ready(res) || !pool) return;
     const token = String(req.body?.token || '');
     const password = String(req.body?.password || '');
     if (token.length < 20 || token.length > 200 || password.length < 10 || password.length > 128) {
