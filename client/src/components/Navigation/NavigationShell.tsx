@@ -50,8 +50,8 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#35B7AA] via-[#F9A8D4] to-[#A7F3D0] shadow-sm inline-block" />
             <div>
-              <span className="font-bold tracking-tight text-base block leading-none">RESCUE MODE</span>
-              <span className="text-[11px] text-[#75818D] dark:text-[#AAB6C5]">AI & Calm Companion</span>
+              <span className="font-bold tracking-[0.14em] text-base block leading-none">PATHWAY</span>
+              <span className="text-[11px] text-[#75818D] dark:text-[#AAB6C5]">RESCUE MODE · Support space</span>
             </div>
           </div>
           <button
