@@ -128,7 +128,7 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={`flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl text-[11px] font-medium min-w-[54px] transition-colors ${
+                className={`flex flex-1 min-w-0 min-h-[48px] flex-col items-center justify-center px-1 py-2 rounded-xl text-[10px] font-medium transition-colors ${
                   active
                     ? isSos
                       ? 'text-rose-600 dark:text-rose-400 font-semibold'
