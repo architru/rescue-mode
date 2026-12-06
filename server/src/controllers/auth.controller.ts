@@ -145,7 +145,8 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const login: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
     if (!email || !password || email.length > 254 || password.length > 128) {
@@ -163,7 +164,8 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const me: RequestHandler = asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const token = readCookie(req, SESSION_COOKIE);
     if (!token) { res.status(200).json({ user: null }); return; }
     const result = await db.query(
@@ -179,7 +181,8 @@ export function authController(pool: Pool | null, env: Env) {
   });
 
   const logout: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const token = readCookie(req, SESSION_COOKIE);
     if (token) await db.query('DELETE FROM pathway_sessions WHERE token_hash = $1', [digest(token)]);
     res.clearCookie(SESSION_COOKIE, { path: '/', httpOnly: true, secure: env.NODE_ENV === 'production', sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax' });
@@ -187,7 +190,8 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const forgotPassword: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const email = String(req.body?.email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Enter a valid email address.' } });
@@ -204,7 +208,8 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const resetPassword: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const token = String(req.body?.token || '');
     const password = String(req.body?.password || '');
     if (token.length < 20 || token.length > 200 || password.length < 10 || password.length > 128) {
