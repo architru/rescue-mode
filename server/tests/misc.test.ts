@@ -58,9 +58,14 @@ describe('emergency service', () => {
 });
 
 describe('environment', () => {
-  it('fails without AI_API_KEY or AI_MODEL', () => {
-    expect(() => loadEnv({ AI_MODEL: 'm' } as NodeJS.ProcessEnv)).toThrow(EnvError);
-    expect(() => loadEnv({ AI_API_KEY: 'k' } as NodeJS.ProcessEnv)).toThrow(/AI_MODEL/);
+  it('allows startup without AI credentials so health checks remain available', () => {
+    const withoutKey = loadEnv({ AI_MODEL: 'm' } as NodeJS.ProcessEnv);
+    expect(withoutKey.AI_API_KEY).toBe('');
+    expect(withoutKey.AI_MODEL).toBe('m');
+
+    const withoutModel = loadEnv({ AI_API_KEY: 'k' } as NodeJS.ProcessEnv);
+    expect(withoutModel.AI_API_KEY).toBe('k');
+    expect(withoutModel.AI_MODEL).toBe('');
   });
   it('rejects invalid values', () => {
     expect(() => loadEnv({ AI_API_KEY: 'k', AI_MODEL: 'm', PORT: 'abc' } as NodeJS.ProcessEnv)).toThrow(EnvError);

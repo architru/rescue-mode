@@ -50,8 +50,8 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#35B7AA] via-[#F9A8D4] to-[#A7F3D0] shadow-sm inline-block" />
             <div>
-              <span className="font-bold tracking-tight text-base block leading-none">RESCUE MODE</span>
-              <span className="text-[11px] text-[#75818D] dark:text-[#AAB6C5]">AI & Calm Companion</span>
+              <span className="font-bold tracking-[0.14em] text-base block leading-none">PATHWAY</span>
+              <span className="text-[11px] text-[#75818D] dark:text-[#AAB6C5]">RESCUE MODE · Support space</span>
             </div>
           </div>
           <button
@@ -86,8 +86,33 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
         </nav>
       </aside>
 
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900 focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       <div className="flex-1 md:pl-64 flex flex-col min-h-screen pb-20 md:pb-6">
-        <main className="flex-1 flex flex-col">{children}</main>
+        {location.pathname !== '/' && (
+          <header className="md:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-[#1F2937]/95 backdrop-blur-md border-b border-[#E5ECEF] dark:border-slate-800 safe-area-pt">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#35B7AA] dark:bg-[#42C8B7]" />
+              <div>
+                <p className="text-xs font-bold tracking-[0.16em] leading-none">PATHWAY</p>
+                <p className="text-[10px] text-[#75818D] dark:text-[#AAB6C5] mt-1">RESCUE MODE</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="p-2 rounded-xl bg-[#EAF8F7] dark:bg-[#273548] hover:opacity-90 transition"
+            >
+              {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-[#202832] dark:text-white" />}
+            </button>
+          </header>
+        )}
+        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col outline-none">{children}</main>
       </div>
 
       <nav
@@ -103,7 +128,7 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={`flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl text-[11px] font-medium min-w-[54px] transition-colors ${
+                className={`flex flex-1 min-w-0 min-h-[48px] flex-col items-center justify-center px-1 py-2 rounded-xl text-[10px] font-medium transition-colors ${
                   active
                     ? isSos
                       ? 'text-rose-600 dark:text-rose-400 font-semibold'
