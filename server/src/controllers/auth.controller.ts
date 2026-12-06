@@ -119,13 +119,9 @@ export async function ensureAuthSchema(pool: Pool): Promise<void> {
 
 export function authController(pool: Pool | null, env: Env) {
   const originGuard = trustedOrigin(env);
-  const ready = (res: Response): boolean => {
-    if (!pool) { unavailable(res); return false; }
-    return true;
-  };
-
   const register: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res) || !pool) return;
+    if (!pool) { unavailable(res); return; }
+    const db = pool;
     const name = String(req.body?.name || '').trim();
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
@@ -136,8 +132,8 @@ export function authController(pool: Pool | null, env: Env) {
     }
     try {
       const passwordHash = await hashPassword(password);
-      const result = await pool.query('INSERT INTO pathway_users (name, email, password_hash, locality) VALUES ($1, $2, $3, $4) RETURNING id, name, email, locality', [name, email, passwordHash, locality || 'Kota, Rajasthan']);
-      await createSession(pool, env, result.rows[0].id, res);
+      const result = await db.query('INSERT INTO pathway_users (name, email, password_hash, locality) VALUES ($1, $2, $3, $4) RETURNING id, name, email, locality', [name, email, passwordHash, locality || 'Kota, Rajasthan']);
+      await createSession(db, env, result.rows[0].id, res);
       res.status(201).json({ user: publicUser(result.rows[0]) });
     } catch (error: any) {
       if (error?.code === '23505') {
@@ -156,13 +152,13 @@ export function authController(pool: Pool | null, env: Env) {
       res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Enter your email and password.' } });
       return;
     }
-    const result = await pool.query('SELECT id, name, email, locality, password_hash FROM pathway_users WHERE LOWER(email) = $1 LIMIT 1', [email]);
+    const result = await db.query('SELECT id, name, email, locality, password_hash FROM pathway_users WHERE LOWER(email) = $1 LIMIT 1', [email]);
     const user = result.rows[0];
     if (!user || !(await verifyPassword(password, user.password_hash))) {
       res.status(401).json({ error: { code: 'INVALID_CREDENTIALS', message: 'Email or password is incorrect.' } });
       return;
     }
-    await createSession(pool, env, user.id, res);
+    await createSession(db, env, user.id, res);
     res.json({ user: publicUser(user) });
   })];
 
@@ -170,7 +166,7 @@ export function authController(pool: Pool | null, env: Env) {
     if (!ready(res) || !pool) return;
     const token = readCookie(req, SESSION_COOKIE);
     if (!token) { res.status(200).json({ user: null }); return; }
-    const result = await pool.query(
+    const result = await db.query(
       'SELECT u.id, u.name, u.email, u.locality FROM pathway_sessions s JOIN pathway_users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > NOW() LIMIT 1',
       [digest(token)]
     );
@@ -185,7 +181,7 @@ export function authController(pool: Pool | null, env: Env) {
   const logout: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
     if (!ready(res) || !pool) return;
     const token = readCookie(req, SESSION_COOKIE);
-    if (token) await pool.query('DELETE FROM pathway_sessions WHERE token_hash = $1', [digest(token)]);
+    if (token) await db.query('DELETE FROM pathway_sessions WHERE token_hash = $1', [digest(token)]);
     res.clearCookie(SESSION_COOKIE, { path: '/', httpOnly: true, secure: env.NODE_ENV === 'production', sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax' });
     res.json({ ok: true });
   })];
@@ -197,11 +193,11 @@ export function authController(pool: Pool | null, env: Env) {
       res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Enter a valid email address.' } });
       return;
     }
-    const result = await pool.query('SELECT id FROM pathway_users WHERE LOWER(email) = $1 LIMIT 1', [email]);
+    const result = await db.query('SELECT id FROM pathway_users WHERE LOWER(email) = $1 LIMIT 1', [email]);
     if (result.rows[0]) {
       const token = randomBytes(32).toString('base64url');
-      await pool.query('DELETE FROM pathway_password_resets WHERE user_id = $1', [result.rows[0].id]);
-      await pool.query('INSERT INTO pathway_password_resets (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + INTERVAL \'30 minutes\')', [result.rows[0].id, digest(token)]);
+      await db.query('DELETE FROM pathway_password_resets WHERE user_id = $1', [result.rows[0].id]);
+      await db.query('INSERT INTO pathway_password_resets (user_id, token_hash, expires_at) VALUES ($1, $2, NOW() + INTERVAL \'30 minutes\')', [result.rows[0].id, digest(token)]);
       await sendResetEmail(env, email, token);
     }
     res.json({ ok: true, message: 'If an account exists for that email and email delivery is configured, a reset link will arrive shortly.' });
@@ -215,7 +211,7 @@ export function authController(pool: Pool | null, env: Env) {
       res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'The reset link or new password is invalid. Passwords must be at least 10 characters.' } });
       return;
     }
-    const client = await pool.connect();
+    const client = await db.connect();
     try {
       await client.query('BEGIN');
       const found = await client.query('SELECT user_id FROM pathway_password_resets WHERE token_hash = $1 AND expires_at > NOW() FOR UPDATE', [digest(token)]);
