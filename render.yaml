@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: pathway-auth-test
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pathway-auth-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        value: https://rescue-mode-git-feature-pathway-authentication-pathway22.vercel.app
+      - key: APP_ORIGIN
+        value: https://rescue-mode-git-feature-pathway-authentication-pathway22.vercel.app
+      - key: TRUST_PROXY
+        value: "1"
+
+databases:
+  - name: pathway-auth-db
+    databaseName: pathway_auth_db
+    plan: free
+    region: singapore
+    postgresMajorVersion: 18
