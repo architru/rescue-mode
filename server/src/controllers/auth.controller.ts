@@ -150,7 +150,7 @@ export function authController(pool: Pool | null, env: Env) {
   })];
 
   const login: RequestHandler[] = [originGuard, asyncRoute(async (req, res) => {
-    if (!ready(res)) return;
+    if (!ready(res) || !pool) return;
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
     if (!email || !password || email.length > 254 || password.length > 128) {
