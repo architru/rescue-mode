@@ -51,3 +51,21 @@
   background: rgba(117, 129, 141, 0.28);
   border-radius: 9999px;
 }
+
+/* Consistent keyboard focus for links, buttons, and form controls. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #35B7AA;
+  outline-offset: 3px;
+}
+
+.dark :where(a, button, input, select, textarea):focus-visible {
+  outline-color: #72D5C7;
+}
+
+#main-content {
+  scroll-margin-top: 5rem;
+}
+
+::selection {
+  background: rgba(53, 183, 170, 0.22);
+}
