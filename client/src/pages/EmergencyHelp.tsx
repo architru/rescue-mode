@@ -15,7 +15,7 @@ export const EmergencyHelpPage: React.FC = () => {
 
   return (
     <div className="flex-1 flex flex-col max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-6">
-      <header className="p-5 rounded-3xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 space-y-2">
+      <header className="pathway-emergency-panel p-5 sm:p-6 rounded-[1.8rem] space-y-3">
         <div className="flex items-center gap-2.5 text-rose-700 dark:text-rose-300">
           <ShieldAlert className="w-6 h-6 shrink-0" />
           <h1 className="text-xl sm:text-2xl font-bold">Emergency Help</h1>
@@ -26,7 +26,7 @@ export const EmergencyHelpPage: React.FC = () => {
         </p>
       </header>
 
-      <section className="p-5 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft space-y-2">
+      <section className="pathway-calm-panel p-5 rounded-[1.5rem] space-y-3">
         <div className="flex items-center gap-2 text-sm font-bold text-[#202832] dark:text-[#F9FAFB]">
           <AlertCircle className="w-4 h-4 text-[#35B7AA] dark:text-[#42C8B7]" />
           <span>Immediate Real-World Steps</span>
@@ -45,7 +45,7 @@ export const EmergencyHelpPage: React.FC = () => {
         {emergencyResources.map((res) => (
           <div
             key={res.id}
-            className="p-4 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="pathway-calm-tile p-4 rounded-[1.4rem] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="space-y-1">
               <h3 className="text-sm sm:text-base font-bold text-[#202832] dark:text-[#F9FAFB]">{res.title}</h3>
@@ -64,7 +64,7 @@ export const EmergencyHelpPage: React.FC = () => {
         ))}
       </section>
 
-      <section className="p-5 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft space-y-3">
+      <section className="pathway-calm-panel p-5 rounded-[1.5rem] space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-bold text-[#202832] dark:text-[#F9FAFB]">
             <Users className="w-4 h-4 text-[#35B7AA] dark:text-[#42C8B7]" />
