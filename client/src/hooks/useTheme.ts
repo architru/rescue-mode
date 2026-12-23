@@ -13,7 +13,9 @@ export function useTheme() {
     if (typeof window === 'undefined') return 'system';
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+      if (saved === 'dark') return 'dark';
+      if (saved === 'light') return 'light';
+      if (saved === 'system') return 'light';
     } catch {
       // Storage can be unavailable in private or restricted browser contexts.
     }
