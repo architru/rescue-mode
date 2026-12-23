@@ -62,3 +62,10 @@
 .dark .pathway-emergency-panel { background:linear-gradient(135deg,rgba(83,39,51,.72),rgba(65,40,50,.76)); border-color:rgba(190,90,110,.35); }
 .pathway-emergency-steps { background:linear-gradient(135deg,rgba(255,250,245,.98),rgba(255,246,239,.96)); border:1px solid rgba(232,190,174,.75); }
 .dark .pathway-emergency-steps { background:rgba(31,41,55,.9); border-color:rgba(190,130,120,.25); }
+
+.pathway-breathing-panel { min-height:31rem; }
+.pathway-breathing-stage::before,.pathway-breathing-stage::after { content:"";position:absolute;border-radius:9999px;pointer-events:none; }
+.pathway-breathing-stage::before { inset:5px;background:conic-gradient(from 30deg,#b8f1e9,#d9c9ff,#f6d5ec,#f8e4b6,#b8f1e9);filter:blur(2px);opacity:.8; }
+.pathway-breathing-stage::after { inset:17px;border:1px solid rgba(255,255,255,.85);box-shadow:0 0 34px rgba(129,211,211,.24),inset 0 0 24px rgba(255,255,255,.7); }
+.pathway-breathing-orb { position:relative;z-index:1;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.98),rgba(219,249,245,.96) 28%,rgba(216,224,255,.92) 56%,rgba(255,229,213,.92) 82%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 36px rgba(130,205,210,.28),inset 0 0 24px rgba(255,255,255,.8); }
+.dark .pathway-breathing-orb { background:radial-gradient(circle at 30% 24%,#c7f6f0,#7899b8 48%,#7a668f 85%); }
