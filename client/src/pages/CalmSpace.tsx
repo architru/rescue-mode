@@ -86,10 +86,10 @@ export const CalmSpacePage: React.FC = () => {
         </p>
       </header>
 
-      <section className="pathway-calm-panel p-6 sm:p-8 rounded-[2rem] flex flex-col items-center text-center space-y-5">
+      <section className="pathway-calm-panel pathway-breathing-panel p-6 sm:p-8 rounded-[2rem] flex flex-col items-center text-center space-y-5">
         <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Guided Breathing</h2>
 
-        <div className="relative flex items-center justify-center w-48 h-48">
+        <div className="pathway-breathing-stage relative flex items-center justify-center w-52 h-52">
           <motion.div
             animate={
               breathingActive && !prefersReducedMotion
@@ -99,7 +99,7 @@ export const CalmSpacePage: React.FC = () => {
                 : { scale: 1 }
             }
             transition={{ duration: 4, ease: 'easeInOut' }}
-            className="w-36 h-36 rounded-full bg-gradient-to-tr from-[#BDECE6] via-[#7DD3FC]/60 to-[#DDD6FE]/70 dark:from-[#273548] dark:to-[#35B7AA]/40 border border-[#35B7AA]/40 flex items-center justify-center shadow-inner"
+            className="pathway-breathing-orb w-36 h-36 rounded-full flex items-center justify-center"
           >
             <span className="text-xs sm:text-sm font-semibold text-[#202832] dark:text-[#F9FAFB] px-3">
               {breathingActive ? phase : 'Ready'}
@@ -107,7 +107,7 @@ export const CalmSpacePage: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#75818D] dark:text-[#AAB6C5]">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[#75818D] dark:text-[#AAB6C5]">
           <label htmlFor="breath-duration" className="font-medium">
             Session length:
           </label>
@@ -183,7 +183,7 @@ export const CalmSpacePage: React.FC = () => {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Calm Activities</h2>
+        <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Calm Activities — Tailored for you</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {CALM_ACTIVITIES.map((act) => {
             const Icon = act.icon;
