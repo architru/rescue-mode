@@ -78,7 +78,7 @@ export const CalmSpacePage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-8">
+    <div className="flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-6">
       <header className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-bold text-[#202832] dark:text-[#F9FAFB]">Calm Space</h1>
         <p className="text-xs sm:text-sm text-[#75818D] dark:text-[#AAB6C5]">
@@ -86,10 +86,10 @@ export const CalmSpacePage: React.FC = () => {
         </p>
       </header>
 
-      <section className="p-6 rounded-3xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft flex flex-col items-center text-center space-y-5">
+      <section className="pathway-calm-panel pathway-breathing-panel p-6 sm:p-8 rounded-[2rem] flex flex-col items-center text-center space-y-5">
         <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Guided Breathing</h2>
 
-        <div className="relative flex items-center justify-center w-44 h-44">
+        <div className="pathway-breathing-stage relative flex items-center justify-center w-52 h-52">
           <motion.div
             animate={
               breathingActive && !prefersReducedMotion
@@ -99,7 +99,7 @@ export const CalmSpacePage: React.FC = () => {
                 : { scale: 1 }
             }
             transition={{ duration: 4, ease: 'easeInOut' }}
-            className="w-32 h-32 rounded-full bg-gradient-to-tr from-[#BDECE6] via-[#7DD3FC]/60 to-[#DDD6FE]/70 dark:from-[#273548] dark:to-[#35B7AA]/40 border border-[#35B7AA]/40 flex items-center justify-center shadow-inner"
+            className="pathway-breathing-orb w-36 h-36 rounded-full flex items-center justify-center"
           >
             <span className="text-xs sm:text-sm font-semibold text-[#202832] dark:text-[#F9FAFB] px-3">
               {breathingActive ? phase : 'Ready'}
@@ -107,7 +107,7 @@ export const CalmSpacePage: React.FC = () => {
           </motion.div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#75818D] dark:text-[#AAB6C5]">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[#75818D] dark:text-[#AAB6C5]">
           <label htmlFor="breath-duration" className="font-medium">
             Session length:
           </label>
@@ -152,7 +152,7 @@ export const CalmSpacePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="p-6 rounded-3xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft space-y-4">
+      <section className="pathway-calm-panel p-5 sm:p-6 rounded-[1.7rem] space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Grounding Activity</h2>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EAF8F7] dark:bg-[#273548] text-[#35B7AA] dark:text-[#42C8B7]">
@@ -183,14 +183,14 @@ export const CalmSpacePage: React.FC = () => {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Calm Activities</h2>
+        <h2 className="text-lg font-bold text-[#202832] dark:text-[#F9FAFB]">Calm Activities — Tailored for you</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {CALM_ACTIVITIES.map((act) => {
             const Icon = act.icon;
             return (
               <div
                 key={act.title}
-                className="p-4 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft flex items-start gap-3.5"
+                className="pathway-calm-tile p-4 rounded-2xl flex items-start gap-3.5"
               >
                 <div className="p-2.5 rounded-xl bg-[#EAF8F7] dark:bg-[#273548] text-[#35B7AA] dark:text-[#42C8B7] shrink-0">
                   <Icon className="w-5 h-5" />

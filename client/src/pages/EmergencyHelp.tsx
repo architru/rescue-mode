@@ -14,8 +14,8 @@ export const EmergencyHelpPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-6">
-      <header className="p-5 rounded-3xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 space-y-2">
+    <div className="flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-5">
+      <header className="pathway-emergency-panel p-5 sm:p-6 rounded-[1.8rem] space-y-3">
         <div className="flex items-center gap-2.5 text-rose-700 dark:text-rose-300">
           <ShieldAlert className="w-6 h-6 shrink-0" />
           <h1 className="text-xl sm:text-2xl font-bold">Emergency Help</h1>
@@ -26,15 +26,15 @@ export const EmergencyHelpPage: React.FC = () => {
         </p>
       </header>
 
-      <section className="p-5 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft space-y-2">
+      <section className="pathway-emergency-steps p-5 rounded-[1.5rem] space-y-3">
         <div className="flex items-center gap-2 text-sm font-bold text-[#202832] dark:text-[#F9FAFB]">
           <AlertCircle className="w-4 h-4 text-[#35B7AA] dark:text-[#42C8B7]" />
           <span>Immediate Real-World Steps</span>
         </div>
-        <ul className="list-disc list-inside text-xs sm:text-sm text-[#75818D] dark:text-[#AAB6C5] space-y-1.5">
-          <li>Move to a safe, well-lit, or public place if you feel unsafe where you are.</li>
-          <li>Reach out to someone nearby—a family member, neighbor, colleague, or emergency responder.</li>
-          <li>RESCUE MODE cannot dispatch emergency services or contact people automatically on your behalf.</li>
+        <ul className="list-disc list-inside text-sm text-[#6E625E] dark:text-slate-300 space-y-2">
+          <li>Move to a safe, well-lit, or public space.</li>
+          <li>Reach out to someone nearby—a family member, friend, or neighbor.</li>
+          <li>Take one manageable step at a time and ask someone you trust to stay with you.</li>
         </ul>
       </section>
 
@@ -45,7 +45,7 @@ export const EmergencyHelpPage: React.FC = () => {
         {emergencyResources.map((res) => (
           <div
             key={res.id}
-            className="p-4 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="pathway-calm-tile p-5 rounded-[1.4rem] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="space-y-1">
               <h3 className="text-sm sm:text-base font-bold text-[#202832] dark:text-[#F9FAFB]">{res.title}</h3>
@@ -55,7 +55,7 @@ export const EmergencyHelpPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleDial(res.phone)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shrink-0 transition"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E96C70] hover:bg-[#D95B63] text-white text-sm font-semibold shadow-[0_7px_18px_rgba(217,91,99,.22)] shrink-0 transition"
             >
               <Phone className="w-4 h-4" />
               <span>Call {res.phone}</span>
@@ -64,7 +64,7 @@ export const EmergencyHelpPage: React.FC = () => {
         ))}
       </section>
 
-      <section className="p-5 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#E5ECEF] dark:border-slate-700 shadow-soft space-y-3">
+      <section className="pathway-calm-panel p-5 rounded-[1.5rem] space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-bold text-[#202832] dark:text-[#F9FAFB]">
             <Users className="w-4 h-4 text-[#35B7AA] dark:text-[#42C8B7]" />
